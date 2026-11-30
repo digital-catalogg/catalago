@@ -867,7 +867,6 @@
   <!-- Portal Deslizable de Acceso, Cómo Crear, Planes y Contáctenos -->
   <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
     <div class="min-h-screen flex flex-col">
-      <!-- Barra superior fija dentro del portal -->
       <div class="sticky top-0 z-20 bg-slate-950/90 backdrop-blur-md border-b border-white/10 px-4 py-3.5">
         <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
           <div class="flex items-center gap-2.5">
@@ -905,7 +904,6 @@
         </div>
       </div>
 
-      <!-- Cuerpo deslizable espacioso con todas las secciones -->
       <div class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-16 sm:space-y-20">
         <!-- SECCIÓN 1: ACCESO -->
         <section id="sec-acceso" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
@@ -1074,7 +1072,6 @@
           </div>
 
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
-            <!-- Plan Gratis -->
             <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-xl border border-slate-200 flex flex-col justify-between space-y-6">
               <div class="space-y-4">
                 <div>
@@ -1098,7 +1095,6 @@
               </button>
             </div>
 
-            <!-- Plan Pro -->
             <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border-2 border-brand flex flex-col justify-between space-y-6 relative">
               <span class="self-start px-3 py-1 rounded-full bg-brand text-white text-[11px] font-extrabold uppercase tracking-wider">
                 Más Popular
@@ -1125,7 +1121,6 @@
               </button>
             </div>
 
-            <!-- Plan Empresas -->
             <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-xl border border-slate-200 flex flex-col justify-between space-y-6">
               <div class="space-y-4">
                 <div>
@@ -1430,7 +1425,7 @@
   </div>
 
   <!-- Modal de Confirmación -->
-  <div id="confirm-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+  <div id="confirm-modal" onclick="if(event.target===this)closeConfirmModal()" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-center justify-center p-4">
     <div class="bg-white rounded-3xl max-w-sm w-full p-6 shadow-2xl border border-slate-200">
       <h4 id="confirm-title" class="text-base font-extrabold text-slate-900"></h4>
       <p id="confirm-text" class="text-sm text-slate-600 mt-1.5 mb-5"></p>
@@ -3193,10 +3188,7 @@
             showToast('El archivo seleccionado no es un catálogo válido');
             return;
           }
-          appState = {
-            ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
-            ...imported
-          };
+          appState = normalizeLoadedState(imported);
           saveState();
           activeCategoryId = 'all';
           closeDrawer();
@@ -3204,6 +3196,8 @@
           showToast('Catálogo cargado correctamente');
         } catch (err) {
           showToast('Error al leer el archivo JSON');
+        } finally {
+          ev.target.value = '';
         }
       };
       reader.readAsText(file);
@@ -3662,6 +3656,7 @@
         if (typeof fn === 'function') fn();
       };
       document.getElementById('confirm-modal').classList.remove('hidden');
+      refreshIcons();
     }
 
     function closeConfirmModal() {
