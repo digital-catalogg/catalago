@@ -4,11 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Catálogo Digital Interactivo — Crea y Comparte tu Tienda</title>
-  <meta name="description" content="Crea tu catálogo digital interactivo gratis con carrito de compras, multimoneda y pedidos directos por WhatsApp." />
+  <meta name="description" content="Crea tu catálogo digital interactivo con carrito de compras, multimoneda, planes y pedidos directos por WhatsApp." />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <script src="https://unpkg.com/lucide@latest"></script>
   <style>
     :root {
@@ -50,73 +50,8 @@
       pointer-events: none;
     }
 
-    @keyframes authAuroraFloat {
-      0% { transform: translate3d(-4%, -3%, 0) scale(1) rotate(0deg); }
-      50% { transform: translate3d(4%, 3%, 0) scale(1.08) rotate(2deg); }
-      100% { transform: translate3d(-4%, -3%, 0) scale(1) rotate(0deg); }
-    }
-
-    @keyframes authAccentDrift {
-      0% { transform: translate3d(3%, 4%, 0) scale(1.04); }
-      50% { transform: translate3d(-3%, -4%, 0) scale(0.96); }
-      100% { transform: translate3d(3%, 4%, 0) scale(1.04); }
-    }
-
-    @keyframes authLinesGlide {
-      0% { transform: translate3d(0px, 0px, 0) scale(1); opacity: 0.72; }
-      50% { transform: translate3d(14px, -10px, 0) scale(1.02); opacity: 1; }
-      100% { transform: translate3d(0px, 0px, 0) scale(1); opacity: 0.72; }
-    }
-
-    .auth-generated-backdrop {
-      background-color: #090d16;
-      background-image:
-        radial-gradient(circle at 18% 22%, rgba(225, 29, 72, 0.34), transparent 46%),
-        radial-gradient(circle at 82% 28%, rgba(245, 158, 11, 0.26), transparent 48%),
-        radial-gradient(circle at 52% 85%, rgba(99, 102, 241, 0.32), transparent 52%),
-        linear-gradient(135deg, rgba(15, 23, 42, 0.92), rgba(24, 24, 27, 0.88));
-    }
-
-    .auth-generated-backdrop::before {
-      content: "";
-      position: fixed;
-      inset: -12%;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 26% 32%, rgba(244, 63, 94, 0.28), transparent 42%),
-        radial-gradient(circle at 74% 68%, rgba(16, 185, 129, 0.20), transparent 45%);
-      animation: authAuroraFloat 11s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    .auth-generated-backdrop::after {
-      content: "";
-      position: fixed;
-      inset: -12%;
-      pointer-events: none;
-      background:
-        radial-gradient(circle at 68% 24%, rgba(251, 191, 36, 0.22), transparent 40%),
-        radial-gradient(circle at 32% 76%, rgba(139, 92, 246, 0.24), transparent 44%);
-      animation: authAccentDrift 14s ease-in-out infinite;
-      will-change: transform;
-    }
-
-    .auth-animated-lines {
-      animation: authLinesGlide 9s ease-in-out infinite;
-      transform-origin: center;
-      will-change: transform, opacity;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .auth-generated-backdrop::before,
-      .auth-generated-backdrop::after,
-      .auth-animated-lines {
-        animation: none;
-      }
-    }
-
     @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
+      from { opacity: 0; transform: translateY(8px); }
       to { opacity: 1; transform: translateY(0); }
     }
 
@@ -131,7 +66,6 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* Bloqueo visual estricto cuando se abre un enlace compartido de cliente */
     body.client-shared-view .edit-only,
     body.client-shared-view .admin-only,
     body.client-shared-view #header-create-cta,
@@ -170,7 +104,7 @@
         <button
           id="header-create-cta"
           type="button"
-          onclick="openAuthModal('register', true)"
+          onclick="openAuthModal('register', true, 'acceso')"
           class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-brand hover-bg-brand text-white transition-all flex items-center gap-1.5 shadow-sm active:scale-95"
         >
           <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
@@ -223,7 +157,7 @@
 
     <div id="edit-mode-banner" class="hidden bg-amber-500 text-slate-950 text-xs font-bold py-1.5 px-4 text-center flex items-center justify-center gap-2">
       <i data-lucide="edit-3" class="w-3.5 h-3.5"></i>
-      <span>Modo Edición Activo — Personaliza tu tienda, agrega productos y copia el enlace para compartirlo.</span>
+      <span id="edit-mode-banner-text">Modo Edición Activo — Personaliza tu tienda y agrega productos.</span>
     </div>
   </header>
 
@@ -246,7 +180,7 @@
         <div class="max-w-2xl space-y-4">
           <div id="hero-platform-pill" class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-xs text-xs font-semibold text-amber-300">
             <i data-lucide="zap" class="w-3.5 h-3.5"></i>
-            <span>Crea tu catálogo digital gratis y recibe pedidos por WhatsApp</span>
+            <span>Crea tu catálogo digital y recibe pedidos por WhatsApp</span>
           </div>
 
           <h2 id="hero-display-title" class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight text-white">
@@ -259,7 +193,7 @@
           <div id="hero-visitor-actions" class="pt-2 flex flex-wrap items-center gap-2.5">
             <button
               type="button"
-              onclick="openAuthModal('register', true)"
+              onclick="openAuthModal('register', true, 'acceso')"
               class="px-5 py-3 rounded-2xl bg-brand hover-bg-brand text-white text-xs sm:text-sm font-extrabold shadow-lg flex items-center gap-2 transition-all active:scale-95"
             >
               <i data-lucide="user-plus" class="w-4 h-4"></i>
@@ -302,8 +236,8 @@
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3">
             <span class="w-6 h-6 rounded-full bg-brand text-white font-extrabold flex items-center justify-center shrink-0">1</span>
             <div>
-              <p class="font-bold text-slate-900">Crea tu cuenta y tienda</p>
-              <p class="text-slate-500 mt-0.5">Registra el nombre de tu negocio, WhatsApp, moneda y datos de contacto.</p>
+              <p class="font-bold text-slate-900">Crea tu cuenta y elige plan</p>
+              <p class="text-slate-500 mt-0.5">Empieza gratis o activa Plan Pro / Empresas según tus necesidades.</p>
             </div>
           </div>
 
@@ -311,15 +245,15 @@
             <span class="w-6 h-6 rounded-full bg-brand text-white font-extrabold flex items-center justify-center shrink-0">2</span>
             <div>
               <p class="font-bold text-slate-900">Agrega secciones y productos</p>
-              <p class="text-slate-500 mt-0.5">Sube, pega o arrastra tus fotos y copia el enlace directamente.</p>
+              <p class="text-slate-500 mt-0.5">Sube, pega o arrastra fotos, define precios y organiza tu tienda.</p>
             </div>
           </div>
 
           <div class="p-3.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-start gap-3">
             <span class="w-6 h-6 rounded-full bg-emerald-600 text-white font-extrabold flex items-center justify-center shrink-0">3</span>
             <div>
-              <p class="font-bold text-slate-900">Copia tu link y compártelo</p>
-              <p class="text-slate-500 mt-0.5">Tus clientes entran solo a ver productos, llenar su carrito y pedir.</p>
+              <p class="font-bold text-slate-900">Comparte y recibe pedidos</p>
+              <p class="text-slate-500 mt-0.5">Tus clientes arman su carrito y envían el pedido directo por WhatsApp.</p>
             </div>
           </div>
         </div>
@@ -361,7 +295,7 @@
         </div>
 
         <p id="company-description" class="opacity-80 text-sm sm:text-base leading-relaxed mt-4 mb-5">
-          Tienda de demostración. Inicia sesión o crea tu cuenta gratis para personalizar este catálogo con tu marca y productos.
+          Tienda de demostración. Inicia sesión o crea tu cuenta para personalizar este catálogo con tu marca y productos.
         </p>
 
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -371,7 +305,7 @@
             </div>
             <div class="min-w-0">
               <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">WhatsApp / Teléfono</p>
-              <p id="company-whatsapp" class="text-sm font-semibold text-slate-800 truncate">+57 300-5550199</p>
+              <p id="company-whatsapp" class="text-sm font-semibold text-slate-800 truncate">+58 412-5550199</p>
             </div>
           </div>
 
@@ -381,7 +315,7 @@
             </div>
             <div class="min-w-0">
               <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Ubicación / Envíos</p>
-              <p id="company-location" class="text-sm font-semibold text-slate-800 truncate">Envíos a todo el país • Retiro en tienda</p>
+              <p id="company-location" class="text-sm font-semibold text-slate-800 truncate">Envíos nacionales • Retiro en tienda</p>
             </div>
           </div>
 
@@ -391,7 +325,7 @@
             </div>
             <div class="min-w-0">
               <p class="text-[11px] font-semibold uppercase tracking-wide text-slate-400">Horario y Pagos</p>
-              <p id="company-hours" class="text-sm font-semibold text-slate-800 truncate">Lun - Sáb: 9:00 AM - 7:00 PM • Pago móvil, transferencia y efectivo</p>
+              <p id="company-hours" class="text-sm font-semibold text-slate-800 truncate">Lun - Sáb: 8:00 AM - 8:00 PM • Pago móvil, transferencia y efectivo</p>
             </div>
           </div>
         </div>
@@ -428,7 +362,7 @@
           </div>
           <div>
             <p class="text-xs sm:text-sm font-bold">Panel Rápido de Creación y Publicación</p>
-            <p class="text-[11px] text-slate-300">Agrega secciones, sube/pega fotos y copia el enlace directo para tus clientes</p>
+            <p id="panel-plan-usage-text" class="text-[11px] text-slate-300">Gestiona tus secciones, productos y enlace de catálogo</p>
           </div>
         </div>
 
@@ -685,20 +619,20 @@
             </div>
             <div>
               <p class="text-sm font-bold">Crea tu propio catálogo</p>
-              <p class="text-[11px] text-slate-300">Gratis y listo para compartir por WhatsApp</p>
+              <p class="text-[11px] text-slate-300">Empieza gratis o elige un plan</p>
             </div>
           </div>
           <div class="grid grid-cols-2 gap-2 mt-3">
             <button
               type="button"
-              onclick="closeDrawer();openAuthModal('register', false)"
+              onclick="closeDrawer();openAuthModal('register', false, 'acceso')"
               class="py-2.5 px-3 rounded-xl bg-brand hover-bg-brand text-white text-xs font-bold transition-all"
             >
               Crear Cuenta
             </button>
             <button
               type="button"
-              onclick="closeDrawer();openAuthModal('login', false)"
+              onclick="closeDrawer();openAuthModal('login', false, 'acceso')"
               class="py-2.5 px-3 rounded-xl bg-white/15 hover:bg-white/25 text-white text-xs font-semibold transition-all"
             >
               Iniciar Sesión
@@ -709,7 +643,7 @@
         <div id="drawer-logged-in-view" class="hidden">
           <div class="flex items-center justify-between gap-2 mb-3">
             <div class="min-w-0">
-              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Modo Creador Activo</span>
+              <span id="drawer-plan-badge" class="text-[10px] font-bold uppercase tracking-wider text-emerald-400">Plan Gratis</span>
               <p id="drawer-admin-name" class="text-sm font-bold truncate">Administrador</p>
               <p id="drawer-admin-email" class="text-[11px] text-slate-400 truncate"></p>
             </div>
@@ -722,6 +656,15 @@
               <i data-lucide="log-out" class="w-4 h-4"></i>
             </button>
           </div>
+
+          <button
+            type="button"
+            onclick="closeDrawer();openPlanUpgradeModal(getUserPlan().id === 'free' ? 'pro' : getUserPlan().id)"
+            class="w-full mb-3 py-2 px-3 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold flex items-center justify-center gap-1.5 transition-all"
+          >
+            <i data-lucide="crown" class="w-3.5 h-3.5"></i>
+            <span id="drawer-plan-cta-text">Mejorar / Cambiar Plan</span>
+          </button>
 
           <div class="pt-3 border-t border-white/10 flex items-center justify-between gap-2">
             <div>
@@ -766,7 +709,7 @@
           class="w-full py-2 px-3 rounded-xl bg-white hover:bg-emerald-100/70 border border-emerald-200 text-emerald-900 text-xs font-bold flex items-center justify-center gap-1.5 transition-all"
         >
           <i data-lucide="message-circle" class="w-3.5 h-3.5"></i>
-          <span>Copiar mensaje para WhatsApp</span>
+          <span>Mensaje WhatsApp (Pro+)</span>
         </button>
 
         <div class="pt-2 border-t border-emerald-200/80 grid grid-cols-2 gap-1.5">
@@ -776,11 +719,11 @@
             class="py-2 px-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-[11px] font-bold flex items-center justify-center gap-1"
           >
             <i data-lucide="download" class="w-3.5 h-3.5"></i>
-            <span>Guardar archivo</span>
+            <span>Guardar JSON</span>
           </button>
           <label class="py-2 px-2 rounded-xl bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 text-[11px] font-bold flex items-center justify-center gap-1 cursor-pointer">
             <i data-lucide="upload" class="w-3.5 h-3.5"></i>
-            <span>Cargar archivo</span>
+            <span>Cargar JSON</span>
             <input type="file" accept=".json,application/json" onchange="importCatalogJSON(event)" class="hidden" />
           </label>
         </div>
@@ -862,7 +805,7 @@
 
       <div id="drawer-color-section" class="hidden px-2 space-y-4">
         <div>
-          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Color Principal de Marca</p>
+          <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Color Principal (Plan Pro+)</p>
           <div class="flex items-center gap-2 flex-wrap">
             <button type="button" onclick="changeBrandColor('#e11d48','#fff1f2','#be123c')" class="w-7 h-7 rounded-full bg-rose-600 ring-2 ring-offset-2 ring-slate-200"></button>
             <button type="button" onclick="changeBrandColor('#0f172a','#f1f5f9','#1e293b')" class="w-7 h-7 rounded-full bg-slate-900 ring-2 ring-offset-2 ring-slate-200"></button>
@@ -921,115 +864,340 @@
     </div>
   </aside>
 
-  <!-- Modal Inicial de Acceso -->
-  <div id="auth-modal" class="hidden fixed inset-0 z-50 auth-generated-backdrop flex items-center justify-center p-4 overflow-y-auto">
-    <svg aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="pointer-events-none fixed inset-0 w-full h-full auth-animated-lines">
-      <defs>
-        <linearGradient id="authLineGradA" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" stop-color="#fb7185" stop-opacity="0.34" />
-          <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.22" />
-          <stop offset="100%" stop-color="#818cf8" stop-opacity="0.34" />
-        </linearGradient>
-        <linearGradient id="authLineGradB" x1="100%" y1="0%" x2="0%" y2="100%">
-          <stop offset="0%" stop-color="#34d399" stop-opacity="0.20" />
-          <stop offset="100%" stop-color="#f43f5e" stop-opacity="0.28" />
-        </linearGradient>
-      </defs>
-      <path d="M-120,690 C240,470 540,780 910,490 C1160,295 1330,360 1560,210" fill="none" stroke="url(#authLineGradA)" stroke-width="2" />
-      <path d="M-100,760 C290,550 580,840 960,560 C1200,380 1360,430 1580,295" fill="none" stroke="url(#authLineGradB)" stroke-width="1.5" />
-      <path d="M120,-60 C340,210 680,140 930,420 C1110,620 1290,590 1490,820" fill="none" stroke="url(#authLineGradA)" stroke-width="1.5" />
-      <circle cx="250" cy="210" r="140" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1.2" />
-      <circle cx="1180" cy="670" r="190" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="1.2" />
-      <circle cx="1180" cy="670" r="130" fill="none" stroke="#fbbf24" stroke-opacity="0.11" stroke-width="1" stroke-dasharray="6 8" />
-    </svg>
+  <!-- Portal Deslizable de Acceso, Cómo Crear, Planes y Contáctenos -->
+  <div id="auth-modal" class="hidden fixed inset-0 z-50 bg-slate-950/85 backdrop-blur-md overflow-y-auto">
+    <div class="min-h-screen flex flex-col">
+      <!-- Barra superior fija dentro del portal -->
+      <div class="sticky top-0 z-20 bg-slate-950/90 backdrop-blur-md border-b border-white/10 px-4 py-3.5">
+        <div class="max-w-5xl mx-auto flex flex-wrap items-center justify-between gap-3">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-2xl bg-brand text-white flex items-center justify-center font-extrabold text-base shadow-sm">
+              <i data-lucide="store" class="w-4 h-4"></i>
+            </div>
+            <div>
+              <p class="text-sm font-extrabold text-white leading-tight">Catálogo Digital</p>
+              <p class="text-[11px] text-slate-400">Acceso, guía, planes y contacto</p>
+            </div>
+          </div>
 
-    <div class="relative z-10 bg-white/95 backdrop-blur-md rounded-3xl max-w-md w-full shadow-2xl border border-white/20 p-6 animate-fade-in my-auto">
-      <div class="flex items-start justify-between gap-3">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-wider text-brand">Acceso a tu Catálogo</span>
-          <h3 id="auth-modal-title" class="text-xl font-extrabold text-slate-900 mt-0.5">Crear Cuenta</h3>
-          <p id="auth-modal-subtitle" class="text-xs text-slate-500 mt-0.5">Crea tu catálogo digital o inicia sesión</p>
+          <nav class="flex items-center gap-1.5 sm:gap-2 overflow-x-auto no-scrollbar">
+            <button type="button" onclick="scrollToAuthSection('sec-acceso')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold whitespace-nowrap transition-all">
+              Acceso
+            </button>
+            <button type="button" onclick="scrollToAuthSection('sec-como-crear')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold whitespace-nowrap transition-all">
+              Cómo crear
+            </button>
+            <button type="button" onclick="scrollToAuthSection('sec-planes')" class="px-3 py-1.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 text-xs font-extrabold whitespace-nowrap transition-all">
+              Planes
+            </button>
+            <button type="button" onclick="scrollToAuthSection('sec-contacto')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold whitespace-nowrap transition-all">
+              Contáctenos
+            </button>
+            <button
+              type="button"
+              onclick="dismissAuthModalToDemo()"
+              class="px-3 py-1.5 rounded-xl border border-white/20 hover:bg-white/10 text-slate-200 text-xs font-semibold whitespace-nowrap flex items-center gap-1 transition-all"
+            >
+              <span>Ver demo</span>
+              <i data-lucide="x" class="w-3.5 h-3.5"></i>
+            </button>
+          </nav>
         </div>
-        <button
-          id="auth-close-btn"
-          type="button"
-          onclick="closeAuthModal()"
-          class="p-2 rounded-xl hover:bg-slate-100 text-slate-500"
-          title="Cerrar ventana"
-        >
-          <i data-lucide="x" class="w-5 h-5"></i>
-        </button>
       </div>
 
-      <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 mt-4">
-        <button
-          type="button"
-          id="tab-register-btn"
-          onclick="switchAuthTab('register')"
-          class="py-2.5 rounded-xl text-xs font-extrabold transition-all bg-white text-slate-900 shadow-xs"
-        >
-          Crear Cuenta
-        </button>
-        <button
-          type="button"
-          id="tab-login-btn"
-          onclick="switchAuthTab('login')"
-          class="py-2.5 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800"
-        >
-          Iniciar Sesión
-        </button>
-      </div>
+      <!-- Cuerpo deslizable espacioso con todas las secciones -->
+      <div class="flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 py-10 sm:py-14 space-y-16 sm:space-y-20">
+        <!-- SECCIÓN 1: ACCESO -->
+        <section id="sec-acceso" class="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+          <div class="lg:col-span-6 text-white space-y-5">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 text-xs font-bold text-amber-300">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+              <span>Tu tienda lista para recibir pedidos por WhatsApp</span>
+            </div>
 
-      <form id="register-form" onsubmit="handleRegister(event)" class="space-y-3 mt-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Nombre de tu Tienda o Emprendimiento *</label>
-          <input type="text" id="reg-name" required placeholder="Ej. Inversiones San José / Tienda Sol" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp para recibir pedidos *</label>
-          <input type="text" id="reg-whatsapp" required placeholder="Ej. +57 300 123 4567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Tu Correo Electrónico *</label>
-          <input type="email" id="reg-identifier" required placeholder="tucorreo@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Clave de acceso (mín. 4 caracteres) *</label>
-          <input type="password" id="reg-password" required minlength="4" placeholder="Crea una clave fácil de recordar" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
-        </div>
-        <div class="flex items-center gap-2 pt-0.5">
-          <input type="checkbox" id="reg-start-clean" checked class="w-4 h-4 rounded text-brand" />
-          <label for="reg-start-clean" class="text-xs text-slate-600 font-medium">Empezar con catálogo limpio (sin productos de ejemplo)</label>
-        </div>
-        <p id="reg-error-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></p>
-        <button type="submit" class="w-full py-3 rounded-xl bg-brand hover-bg-brand text-white text-sm font-extrabold shadow-sm">
-          Crear Cuenta y Empezar
-        </button>
-      </form>
+            <h2 class="text-3xl sm:text-5xl font-black tracking-tight leading-tight">
+              Crea tu catálogo digital y vende sin complicaciones
+            </h2>
 
-      <form id="login-form" onsubmit="handleLogin(event)" class="hidden space-y-4 mt-4">
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Correo electrónico registrado *</label>
-          <input type="email" id="login-identifier" required placeholder="tu.correo@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
-        </div>
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Clave *</label>
-          <input type="password" id="login-password" required placeholder="••••" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
-        </div>
-        <p id="auth-error-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></p>
-        <button type="submit" class="w-full py-3 rounded-xl bg-brand hover-bg-brand text-white text-sm font-extrabold shadow-sm">
-          Iniciar Sesión
-        </button>
-      </form>
+            <p class="text-sm sm:text-base text-slate-300 leading-relaxed">
+              Regístrate para comenzar con el <strong class="text-white">Plan Gratis</strong> (hasta 15 productos y 3 secciones) o selecciona <strong class="text-amber-300">Plan Pro</strong> / <strong class="text-white">Plan Empresas</strong> para desbloquear funciones ilimitadas y personalización avanzada.
+            </p>
 
-      <div id="auth-demo-footer" class="mt-4 pt-3.5 border-t border-slate-100 text-center">
-        <button
-          type="button"
-          onclick="dismissAuthModalToDemo()"
-          class="text-xs font-semibold text-slate-400 hover:text-slate-700 transition-colors"
-        >
-          Ver catálogo de ejemplo sin cuenta →
-        </button>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5 pt-1">
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-xs font-extrabold text-emerald-400">Carrito + WhatsApp</p>
+                <p class="text-xs text-slate-300 mt-1">Tus clientes suman cantidades y envían el pedido listo.</p>
+              </div>
+              <div class="p-4 rounded-2xl bg-white/5 border border-white/10">
+                <p class="text-xs font-extrabold text-amber-300">Multimoneda</p>
+                <p class="text-xs text-slate-300 mt-1">Visualiza precios en COP, USD, VES, MXN, ARS, CLP, PEN y EUR.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-8">
+            <div class="flex items-center justify-between gap-2 pb-4 border-b border-slate-100">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-brand">Cuenta de Creador</span>
+                <h3 class="text-xl font-extrabold text-slate-900 mt-0.5">Comienza o Inicia Sesión</h3>
+              </div>
+              <span id="selected-plan-badge" class="px-3 py-1 rounded-full bg-brand-soft text-brand text-xs font-extrabold">
+                Plan Gratis
+              </span>
+            </div>
+
+            <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-slate-100 mt-5">
+              <button
+                type="button"
+                id="tab-register-btn"
+                onclick="switchAuthTab('register')"
+                class="py-2.5 rounded-xl text-xs font-extrabold transition-all bg-white text-slate-900 shadow-xs"
+              >
+                Crear Cuenta
+              </button>
+              <button
+                type="button"
+                id="tab-login-btn"
+                onclick="switchAuthTab('login')"
+                class="py-2.5 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800"
+              >
+                Iniciar Sesión
+              </button>
+            </div>
+
+            <form id="register-form" onsubmit="handleRegister(event)" class="space-y-4 mt-5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Nombre de tu Tienda o Emprendimiento *</label>
+                <input type="text" id="reg-name" required placeholder="Ej. Tienda Bella / Inversiones Sol" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">WhatsApp para recibir pedidos *</label>
+                <input type="text" id="reg-whatsapp" required placeholder="Ej. +58 412 555 0199" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Correo electrónico *</label>
+                <input type="email" id="reg-identifier" required placeholder="tucorreo@ejemplo.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Clave de acceso (mín. 4 caracteres) *</label>
+                <input type="password" id="reg-password" required minlength="4" placeholder="Crea tu clave" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+              </div>
+              <div class="flex items-center gap-2 pt-0.5">
+                <input type="checkbox" id="reg-start-clean" checked class="w-4 h-4 rounded text-brand" />
+                <label for="reg-start-clean" class="text-xs text-slate-600 font-medium">Empezar con catálogo limpio (sin productos de ejemplo)</label>
+              </div>
+              <p id="reg-error-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 px-3.5 py-2.5 rounded-xl"></p>
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-brand hover-bg-brand text-white text-sm font-extrabold shadow-md transition-all active:scale-95">
+                Crear Cuenta y Continuar
+              </button>
+            </form>
+
+            <form id="login-form" onsubmit="handleLogin(event)" class="hidden space-y-4 mt-5">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Correo electrónico registrado *</label>
+                <input type="email" id="login-identifier" required placeholder="tucorreo@ejemplo.com" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Clave *</label>
+                <input type="password" id="login-password" required placeholder="••••" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+              </div>
+              <p id="auth-error-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 px-3.5 py-2.5 rounded-xl"></p>
+              <button type="submit" class="w-full py-3.5 rounded-2xl bg-brand hover-bg-brand text-white text-sm font-extrabold shadow-md transition-all active:scale-95">
+                Iniciar Sesión
+              </button>
+            </form>
+
+            <div class="mt-5 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <button type="button" onclick="scrollToAuthSection('sec-planes')" class="font-bold text-brand hover:underline">
+                Ver planes y precios ↓
+              </button>
+              <button type="button" onclick="dismissAuthModalToDemo()" class="font-semibold text-slate-500 hover:text-slate-800">
+                Explorar catálogo demo →
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 2: CÓMO CREAR UN CATÁLOGO -->
+        <section id="sec-como-crear" class="scroll-mt-24 space-y-6">
+          <div class="text-center max-w-2xl mx-auto space-y-2 text-white">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Guía Paso a Paso</span>
+            <h3 class="text-2xl sm:text-4xl font-black">Cómo crear un catálogo digital</h3>
+            <p class="text-sm text-slate-300">
+              Sigue estos pasos para publicar tu tienda y comenzar a recibir pedidos organizados por WhatsApp.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <div class="bg-white rounded-3xl p-6 shadow-xl border border-slate-200/80 space-y-3">
+              <span class="w-9 h-9 rounded-2xl bg-brand text-white font-black text-sm flex items-center justify-center">1</span>
+              <h4 class="text-base font-extrabold text-slate-900">Registra tu cuenta</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Indica el nombre de tu tienda, tu número de WhatsApp de ventas y crea tu clave de acceso.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-xl border border-slate-200/80 space-y-3">
+              <span class="w-9 h-9 rounded-2xl bg-brand text-white font-black text-sm flex items-center justify-center">2</span>
+              <h4 class="text-base font-extrabold text-slate-900">Organiza tus secciones</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Crea categorías como Ofertas, Hogar, Calzado o Accesorios con sus colores distintivos.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-xl border border-slate-200/80 space-y-3">
+              <span class="w-9 h-9 rounded-2xl bg-brand text-white font-black text-sm flex items-center justify-center">3</span>
+              <h4 class="text-base font-extrabold text-slate-900">Carga tus productos</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Sube, pega o arrastra fotos, escribe el nombre, precio y descripción de cada artículo.
+              </p>
+            </div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-xl border border-slate-200/80 space-y-3">
+              <span class="w-9 h-9 rounded-2xl bg-emerald-600 text-white font-black text-sm flex items-center justify-center">4</span>
+              <h4 class="text-base font-extrabold text-slate-900">Comparte y vende</h4>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                Copia tu enlace para clientes y recibe los carritos detallados directamente en tu WhatsApp.
+              </p>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 3: PLANES -->
+        <section id="sec-planes" class="scroll-mt-24 space-y-6">
+          <div class="text-center max-w-2xl mx-auto space-y-2 text-white">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-amber-300">Funciones Según tu Plan</span>
+            <h3 class="text-2xl sm:text-4xl font-black">Planes diseñados para crecer contigo</h3>
+            <p class="text-sm text-slate-300">
+              Al crear tu cuenta se activan las opciones del <strong class="text-white">Plan Gratis</strong>. Al pagar <strong class="text-amber-300">Pro</strong> o <strong class="text-white">Empresas</strong> se desbloquean automáticamente las funciones de ese plan.
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-stretch">
+            <!-- Plan Gratis -->
+            <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-xl border border-slate-200 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <div>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">Inicial</span>
+                  <h4 class="text-xl font-black text-slate-900 mt-1">Plan Gratis</h4>
+                  <p class="text-3xl font-black text-slate-900 mt-2">$0 <span class="text-xs font-semibold text-slate-500">/ mes</span></p>
+                  <p class="text-xs text-slate-500 mt-1">Ideal para probar y lanzar tus primeros productos.</p>
+                </div>
+
+                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 pt-2 border-t border-slate-100">
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Hasta <strong>15 productos</strong> activos</span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Hasta <strong>3 secciones</strong></span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Carrito de compras + WhatsApp</span></li>
+                  <li class="flex items-center gap-2 text-slate-400"><i data-lucide="lock" class="w-4 h-4 shrink-0"></i><span>Portada personalizada (Plan Pro+)</span></li>
+                  <li class="flex items-center gap-2 text-slate-400"><i data-lucide="lock" class="w-4 h-4 shrink-0"></i><span>Colores personalizados (Plan Pro+)</span></li>
+                </ul>
+              </div>
+
+              <button type="button" onclick="selectPlanAndScroll('free')" class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold transition-all">
+                Empezar con Plan Gratis
+              </button>
+            </div>
+
+            <!-- Plan Pro -->
+            <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-2xl border-2 border-brand flex flex-col justify-between space-y-6 relative">
+              <span class="self-start px-3 py-1 rounded-full bg-brand text-white text-[11px] font-extrabold uppercase tracking-wider">
+                Más Popular
+              </span>
+
+              <div class="space-y-4">
+                <div>
+                  <h4 class="text-xl font-black text-slate-900">Plan Pro</h4>
+                  <p class="text-3xl font-black text-brand mt-2">$9 <span class="text-xs font-semibold text-slate-500">USD / mes</span></p>
+                  <p class="text-xs text-slate-500 mt-1">Para negocios que necesitan catálogo sin límites y marca propia.</p>
+                </div>
+
+                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 pt-2 border-t border-slate-100">
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span><strong>Productos ilimitados</strong></span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span><strong>Secciones ilimitadas</strong></span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span><strong>Portada personalizada</strong> con imagen</span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span><strong>Colores personalizados</strong> de marca y página</span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Mensaje promocional listo para WhatsApp</span></li>
+                </ul>
+              </div>
+
+              <button type="button" onclick="selectPlanAndScroll('pro')" class="w-full py-3 rounded-2xl bg-brand hover-bg-brand text-white text-xs sm:text-sm font-extrabold shadow-md transition-all">
+                Elegir Plan Pro
+              </button>
+            </div>
+
+            <!-- Plan Empresas -->
+            <div class="bg-white rounded-3xl p-6 sm:p-7 shadow-xl border border-slate-200 flex flex-col justify-between space-y-6">
+              <div class="space-y-4">
+                <div>
+                  <span class="text-xs font-extrabold uppercase tracking-wider text-indigo-600">Escala Total</span>
+                  <h4 class="text-xl font-black text-slate-900 mt-1">Plan Empresas</h4>
+                  <p class="text-3xl font-black text-slate-900 mt-2">$24 <span class="text-xs font-semibold text-slate-500">USD / mes</span></p>
+                  <p class="text-xs text-slate-500 mt-1">Control total, respaldo de datos y operación continua.</p>
+                </div>
+
+                <ul class="space-y-2.5 text-xs sm:text-sm text-slate-700 pt-2 border-t border-slate-100">
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Todo lo incluido en <strong>Plan Pro</strong></span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span><strong>Respaldo y carga JSON</strong> del catálogo</span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Multimoneda y enlace de cliente</span></li>
+                  <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-emerald-600 shrink-0"></i><span>Soporte prioritario por WhatsApp</span></li>
+                </ul>
+              </div>
+
+              <button type="button" onclick="selectPlanAndScroll('business')" class="w-full py-3 rounded-2xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-extrabold transition-all">
+                Elegir Plan Empresas
+              </button>
+            </div>
+          </div>
+        </section>
+
+        <!-- SECCIÓN 4: CONTÁCTENOS -->
+        <section id="sec-contacto" class="scroll-mt-24 pb-8">
+          <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 p-6 sm:p-9 grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 space-y-4">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-brand">Soporte y Ventas</span>
+              <h3 class="text-2xl sm:text-3xl font-black text-slate-900">Contáctenos</h3>
+              <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                ¿Tienes dudas sobre qué plan elegir, cómo activar tu pago o cómo configurar tu tienda? Escríbenos y te ayudamos.
+              </p>
+
+              <div class="space-y-3 pt-2 text-xs sm:text-sm">
+                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                  <i data-lucide="message-circle" class="w-4 h-4 text-emerald-600 shrink-0"></i>
+                  <span class="font-semibold text-slate-800">WhatsApp: +58 412-5550199</span>
+                </div>
+                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                  <i data-lucide="mail" class="w-4 h-4 text-brand shrink-0"></i>
+                  <span class="font-semibold text-slate-800">Correo: soporte@catalogodigital.app</span>
+                </div>
+                <div class="flex items-center gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-100">
+                  <i data-lucide="clock" class="w-4 h-4 text-indigo-600 shrink-0"></i>
+                  <span class="font-semibold text-slate-800">Lun - Sáb: 8:00 AM - 8:00 PM</span>
+                </div>
+              </div>
+            </div>
+
+            <form onsubmit="sendContactMessage(event)" class="lg:col-span-7 space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Tu nombre *</label>
+                  <input type="text" id="contact-name" required placeholder="Ej. Carlos Pérez" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold text-slate-700 mb-1.5">Teléfono / WhatsApp</label>
+                  <input type="text" id="contact-phone" placeholder="Ej. +58 414 000 0000" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+                </div>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1.5">Mensaje o consulta *</label>
+                <textarea id="contact-message" rows="4" required placeholder="Cuéntanos en qué te podemos ayudar..." class="w-full px-4 py-3 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900"></textarea>
+              </div>
+              <button type="submit" class="w-full sm:w-auto px-6 py-3.5 rounded-2xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs sm:text-sm font-extrabold flex items-center justify-center gap-2 shadow-md transition-all">
+                <i data-lucide="send" class="w-4 h-4"></i>
+                <span>Enviar consulta por WhatsApp</span>
+              </button>
+            </form>
+          </div>
+        </section>
       </div>
     </div>
   </div>
@@ -1046,7 +1214,7 @@
 
       <form id="company-form" onsubmit="saveCompanyData(event)" class="space-y-4 mt-4">
         <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1.5">Imagen de Portada</label>
+          <label class="block text-xs font-bold text-slate-700 mb-1.5">Imagen de Portada (Plan Pro+)</label>
           <div
             id="hero-dropzone"
             ondragover="handleDropzoneDragOver(event,'hero-dropzone')"
@@ -1273,7 +1441,113 @@
     </div>
   </div>
 
+  <!-- Modal de Pago / Mejora de Plan -->
+  <div id="plan-upgrade-modal" class="hidden fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl border border-slate-200 animate-fade-in my-auto">
+      <div class="flex items-start justify-between gap-3 pb-3 border-b border-slate-100">
+        <div>
+          <span class="text-[11px] font-bold uppercase tracking-wider text-brand">Suscripción y Activación</span>
+          <h3 id="upgrade-modal-title" class="text-lg font-extrabold text-slate-900 mt-0.5">Activar Plan</h3>
+          <p id="upgrade-modal-subtitle" class="text-xs text-slate-500 mt-0.5">Desbloquea funciones avanzadas para tu catálogo</p>
+        </div>
+        <button type="button" onclick="closePlanUpgradeModal()" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <form onsubmit="confirmPlanPayment(event)" class="space-y-4 mt-4">
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" id="up-card-free" onclick="selectUpgradePlan('free')" class="p-2.5 rounded-2xl border border-slate-200 text-left transition-all">
+            <p class="text-[11px] font-extrabold text-slate-900">Gratis</p>
+            <p class="text-xs font-bold text-slate-500 mt-0.5">$0</p>
+          </button>
+          <button type="button" id="up-card-pro" onclick="selectUpgradePlan('pro')" class="p-2.5 rounded-2xl border-2 border-brand bg-brand-soft/40 text-left transition-all">
+            <p class="text-[11px] font-extrabold text-brand">Pro</p>
+            <p class="text-xs font-extrabold text-slate-900 mt-0.5">$9/mes</p>
+          </button>
+          <button type="button" id="up-card-business" onclick="selectUpgradePlan('business')" class="p-2.5 rounded-2xl border border-slate-200 text-left transition-all">
+            <p class="text-[11px] font-extrabold text-slate-900">Empresas</p>
+            <p class="text-xs font-bold text-slate-500 mt-0.5">$24/mes</p>
+          </button>
+        </div>
+
+        <div id="upgrade-benefits-box" class="p-3.5 rounded-2xl bg-slate-50 border border-slate-200/80 text-xs text-slate-700 leading-relaxed"></div>
+
+        <div id="upgrade-payment-fields" class="space-y-3">
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Método de pago</label>
+            <select id="upgrade-payment-method" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 text-xs font-semibold bg-white">
+              <option value="Pago Móvil / Transferencia">Pago Móvil / Transferencia Bancaria</option>
+              <option value="Zelle / PayPal">Zelle / PayPal</option>
+              <option value="Tarjeta Internacional">Tarjeta Débito / Crédito</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Número de referencia o comprobante *</label>
+            <input type="text" id="upgrade-payment-ref" placeholder="Ej. REF-849201" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs focus:outline-none focus:border-slate-900" />
+          </div>
+        </div>
+
+        <p id="upgrade-error-msg" class="hidden text-xs font-semibold text-rose-600 bg-rose-50 border border-rose-200 px-3 py-2 rounded-xl"></p>
+
+        <div class="pt-1 flex justify-end gap-2">
+          <button type="button" onclick="closePlanUpgradeModal()" class="px-4 py-2.5 rounded-xl bg-slate-100 text-slate-700 text-xs font-semibold">Cancelar</button>
+          <button type="submit" id="upgrade-submit-btn" class="px-5 py-2.5 rounded-xl bg-brand hover-bg-brand text-white text-xs font-extrabold shadow-sm">
+            Confirmar Pago y Activar
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <script>
+    // Configuración de Supabase para enlaces cortos (#id=CODIGO)
+    // Coloca aquí la URL de tu proyecto de Supabase (ej. 'https://abcdefghijk.supabase.co')
+    const SUPABASE_CONFIG = {
+      url: '',
+      publishableKey: 'sb_publishable_BxG18vf1I8h7DYH_WBaDYA_u0xlVeh5',
+      table: 'catalogos'
+    };
+
+    const PLAN_CONFIGS = {
+      free: {
+        id: 'free',
+        name: 'Plan Gratis',
+        priceLabel: '$0 / mes',
+        maxProducts: 15,
+        maxCategories: 3,
+        allowHeroImage: false,
+        allowCustomColors: false,
+        allowWhatsAppPromo: false,
+        allowBackupJSON: false,
+        summary: 'Hasta 15 productos, 3 secciones, carrito de compras y pedidos por WhatsApp.'
+      },
+      pro: {
+        id: 'pro',
+        name: 'Plan Pro',
+        priceLabel: '$9 USD / mes',
+        maxProducts: Infinity,
+        maxCategories: Infinity,
+        allowHeroImage: true,
+        allowCustomColors: true,
+        allowWhatsAppPromo: true,
+        allowBackupJSON: false,
+        summary: 'Productos y secciones ilimitadas, portada personalizada, colores de marca y mensaje promocional WhatsApp.'
+      },
+      business: {
+        id: 'business',
+        name: 'Plan Empresas',
+        priceLabel: '$24 USD / mes',
+        maxProducts: Infinity,
+        maxCategories: Infinity,
+        allowHeroImage: true,
+        allowCustomColors: true,
+        allowWhatsAppPromo: true,
+        allowBackupJSON: true,
+        summary: 'Todo lo del Plan Pro + respaldo y restauración completa del catálogo en archivo JSON.'
+      }
+    };
+
     const CURRENCY_CONFIGS = {
       COP: { code: 'COP', country: 'Colombia', label: 'Peso Colombiano', symbol: '$', prefix: '$', suffix: ' COP', decimals: 0, rateFromCOP: 1 },
       USD: { code: 'USD', country: 'Estados Unidos', label: 'Dólar Estadounidense', symbol: '$', prefix: 'US$', suffix: '', decimals: 2, rateFromCOP: 1 / 4200 },
@@ -1298,10 +1572,10 @@
         heroTitle: 'Crea tu catálogo digital y recibe pedidos por WhatsApp',
         heroSubtitle: 'Personaliza el nombre de tu tienda, agrega tus productos con foto y precio, y comparte tu enlace directo con clientes.',
         heroImage: '',
-        description: 'Tienda de demostración. Inicia sesión o crea tu cuenta gratis para personalizar este catálogo con tu marca y productos.',
-        whatsapp: '+57 300-5550199',
-        location: 'Envíos a todo el país • Retiro en tienda',
-        hours: 'Lun - Sáb: 9:00 AM - 7:00 PM • Pago móvil, transferencia y efectivo'
+        description: 'Tienda de demostración. Inicia sesión o crea tu cuenta para personalizar este catálogo con tu marca y productos.',
+        whatsapp: '+58 412-5550199',
+        location: 'Envíos nacionales • Retiro en tienda',
+        hours: 'Lun - Sáb: 8:00 AM - 8:00 PM • Pago móvil, transferencia y efectivo'
       },
       categories: [
         { id: 'cat-belleza', name: 'Belleza y Maquillaje', color: '#e11d48', textColor: '#ffffff' },
@@ -1353,9 +1627,15 @@
     const AUTH_USERS_KEY = 'catalogo_admin_users_v1';
     const AUTH_SESSION_KEY = 'catalogo_admin_session_v1';
 
+    function getShortIdFromHash() {
+      const hash = window.location.hash || '';
+      const match = hash.match(/(?:^|[#&])id=([A-Za-z0-9\-_]+)/);
+      return match ? match[1] : null;
+    }
+
     function hasSharedHashInUrl() {
       const hash = window.location.hash || '';
-      return /(?:^|[#&])(?:v|cat)=([A-Za-z0-9\-_]+)/.test(hash);
+      return Boolean(getShortIdFromHash()) || /(?:^|[#&])(?:v|cat)=([A-Za-z0-9\-_]+)/.test(hash);
     }
 
     let isViewingSharedLink = hasSharedHashInUrl();
@@ -1367,6 +1647,225 @@
     let searchQuery = '';
     let pendingAuthAction = null;
     let activeDetailProductId = null;
+    let selectedPlanForRegister = 'free';
+    let selectedUpgradePlanId = 'pro';
+
+    function isSupabaseReady() {
+      return Boolean(
+        SUPABASE_CONFIG.url &&
+        SUPABASE_CONFIG.url.trim().startsWith('https://') &&
+        SUPABASE_CONFIG.publishableKey
+      );
+    }
+
+    function generateShortId(length = 6) {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789';
+      let code = '';
+      for (let i = 0; i < length; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    async function saveCatalogToSupabase(stateObj) {
+      if (!isSupabaseReady()) return null;
+      const baseUrl = SUPABASE_CONFIG.url.trim().replace(/\/+$/, '');
+      const endpoint = `${baseUrl}/rest/v1/${SUPABASE_CONFIG.table}`;
+      for (let attempt = 0; attempt < 3; attempt++) {
+        const shortId = generateShortId(6);
+        const res = await fetch(endpoint, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_CONFIG.publishableKey,
+            'Authorization': `Bearer ${SUPABASE_CONFIG.publishableKey}`,
+            'Prefer': 'return=representation'
+          },
+          body: JSON.stringify({ id: shortId, data: stateObj })
+        });
+        if (res.ok) {
+          return shortId;
+        }
+      }
+      throw new Error('No se pudo guardar en Supabase');
+    }
+
+    async function loadCatalogFromSupabaseById(shortId) {
+      if (!isSupabaseReady() || !shortId) return null;
+      const baseUrl = SUPABASE_CONFIG.url.trim().replace(/\/+$/, '');
+      const endpoint = `${baseUrl}/rest/v1/${SUPABASE_CONFIG.table}?id=eq.${encodeURIComponent(shortId)}&select=data`;
+      const res = await fetch(endpoint, {
+        headers: {
+          'apikey': SUPABASE_CONFIG.publishableKey,
+          'Authorization': `Bearer ${SUPABASE_CONFIG.publishableKey}`
+        }
+      });
+      if (!res.ok) return null;
+      const rows = await res.json();
+      if (Array.isArray(rows) && rows[0] && rows[0].data) {
+        return normalizeLoadedState(rows[0].data);
+      }
+      return null;
+    }
+
+    function normalizeLoadedState(rawObj) {
+      const merged = {
+        ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
+        ...(rawObj || {}),
+        company: {
+          ...DEFAULT_DATA.company,
+          ...((rawObj && rawObj.company) || {})
+        }
+      };
+      if (!CURRENCY_CONFIGS[merged.currencyCode]) merged.currencyCode = 'COP';
+      if (!Array.isArray(merged.categories)) merged.categories = [];
+      if (!Array.isArray(merged.products)) merged.products = [];
+      merged.products = merged.products.map(p => {
+        const baseCOP = typeof p.priceCOP === 'number' && !Number.isNaN(p.priceCOP)
+          ? p.priceCOP
+          : parseRawNumberFromFormattedPrice(p.price);
+        return {
+          ...p,
+          priceCOP: baseCOP,
+          price: formatPriceForCurrency(baseCOP, merged.currencyCode)
+        };
+      });
+      return merged;
+    }
+
+    function refreshIcons() {
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+    }
+
+    function getUserPlan() {
+      const planId = currentUser && currentUser.plan && PLAN_CONFIGS[currentUser.plan] ? currentUser.plan : 'free';
+      return PLAN_CONFIGS[planId];
+    }
+
+    function checkPlanPermission(feature) {
+      if (!currentUser || isViewingSharedLink) return false;
+      const plan = getUserPlan();
+      if (feature === 'addProduct' && appState.products.length >= plan.maxProducts) {
+        openPlanUpgradeModal('pro', `Tu ${plan.name} permite hasta ${plan.maxProducts} productos. Activa Plan Pro para productos ilimitados.`);
+        return false;
+      }
+      if (feature === 'addCategory' && appState.categories.length >= plan.maxCategories) {
+        openPlanUpgradeModal('pro', `Tu ${plan.name} permite hasta ${plan.maxCategories} secciones. Activa Plan Pro para secciones ilimitadas.`);
+        return false;
+      }
+      if (feature === 'heroImage' && !plan.allowHeroImage) {
+        openPlanUpgradeModal('pro', 'La imagen de portada personalizada está disponible desde el Plan Pro.');
+        return false;
+      }
+      if (feature === 'customColors' && !plan.allowCustomColors) {
+        openPlanUpgradeModal('pro', 'La personalización de colores de marca y página está disponible desde el Plan Pro.');
+        return false;
+      }
+      if (feature === 'whatsappPromo' && !plan.allowWhatsAppPromo) {
+        openPlanUpgradeModal('pro', 'El mensaje promocional automático para WhatsApp está disponible desde el Plan Pro.');
+        return false;
+      }
+      if (feature === 'backupJSON' && !plan.allowBackupJSON) {
+        openPlanUpgradeModal('business', 'Guardar y restaurar respaldos en archivo JSON es exclusivo del Plan Empresas.');
+        return false;
+      }
+      return true;
+    }
+
+    function openPlanUpgradeModal(planId = 'pro', reasonText = '') {
+      if (!currentUser || isViewingSharedLink) return;
+      selectedUpgradePlanId = PLAN_CONFIGS[planId] ? planId : 'pro';
+      const sub = document.getElementById('upgrade-modal-subtitle');
+      if (sub) {
+        sub.textContent = reasonText || 'Selecciona un plan y confirma tu pago para activar sus beneficios.';
+      }
+      selectUpgradePlan(selectedUpgradePlanId);
+      document.getElementById('upgrade-error-msg').classList.add('hidden');
+      document.getElementById('plan-upgrade-modal').classList.remove('hidden');
+      refreshIcons();
+    }
+
+    function closePlanUpgradeModal() {
+      document.getElementById('plan-upgrade-modal').classList.add('hidden');
+    }
+
+    function selectUpgradePlan(planId) {
+      if (!PLAN_CONFIGS[planId]) return;
+      selectedUpgradePlanId = planId;
+      const cfg = PLAN_CONFIGS[planId];
+      ['free', 'pro', 'business'].forEach(id => {
+        const card = document.getElementById(`up-card-${id}`);
+        if (!card) return;
+        card.className = id === planId
+          ? 'p-2.5 rounded-2xl border-2 border-brand bg-brand-soft/40 text-left transition-all'
+          : 'p-2.5 rounded-2xl border border-slate-200 text-left transition-all opacity-75 hover:opacity-100';
+      });
+      const titleEl = document.getElementById('upgrade-modal-title');
+      if (titleEl) titleEl.textContent = `Activar ${cfg.name} (${cfg.priceLabel})`;
+      const box = document.getElementById('upgrade-benefits-box');
+      if (box) box.textContent = cfg.summary;
+      const payFields = document.getElementById('upgrade-payment-fields');
+      const submitBtn = document.getElementById('upgrade-submit-btn');
+      if (planId === 'free') {
+        if (payFields) payFields.classList.add('hidden');
+        if (submitBtn) submitBtn.textContent = 'Cambiar a Plan Gratis';
+      } else {
+        if (payFields) payFields.classList.remove('hidden');
+        if (submitBtn) submitBtn.textContent = `Confirmar Pago y Activar ${cfg.name}`;
+      }
+    }
+
+    function confirmPlanPayment(e) {
+      e.preventDefault();
+      if (!currentUser) return;
+      const errEl = document.getElementById('upgrade-error-msg');
+      const refVal = (document.getElementById('upgrade-payment-ref').value || '').trim();
+      if (selectedUpgradePlanId !== 'free' && refVal.length < 3) {
+        errEl.textContent = 'Ingresa el número de referencia o comprobante de pago para activar el plan.';
+        errEl.classList.remove('hidden');
+        return;
+      }
+      currentUser.plan = selectedUpgradePlanId;
+      saveSession(currentUser);
+      const users = getStoredUsers();
+      const idx = users.findIndex(u => (u.identifier || '').toLowerCase() === (currentUser.identifier || '').toLowerCase());
+      if (idx !== -1) {
+        users[idx].plan = selectedUpgradePlanId;
+        try { localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users)); } catch (err) {}
+      }
+      document.getElementById('upgrade-payment-ref').value = '';
+      closePlanUpgradeModal();
+      renderAll();
+      showToast(`¡${PLAN_CONFIGS[selectedUpgradePlanId].name} activado correctamente!`);
+    }
+
+    function selectPlanAndScroll(planId) {
+      selectedPlanForRegister = PLAN_CONFIGS[planId] ? planId : 'free';
+      switchAuthTab('register');
+      const badge = document.getElementById('selected-plan-badge');
+      if (badge) {
+        badge.textContent = PLAN_CONFIGS[selectedPlanForRegister].name;
+      }
+      scrollToAuthSection('sec-acceso');
+    }
+
+    function scrollToAuthSection(sectionId) {
+      const el = document.getElementById(sectionId);
+      if (el) el.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function sendContactMessage(e) {
+      e.preventDefault();
+      const name = (document.getElementById('contact-name').value || '').trim();
+      const phone = (document.getElementById('contact-phone').value || '').trim();
+      const msg = (document.getElementById('contact-message').value || '').trim();
+      if (!name || !msg) return;
+      const text = encodeURIComponent(`Hola, soy *${name}* (${phone || 'Sin teléfono'}).\n\nConsulta sobre Catálogo Digital:\n${msg}`);
+      window.open(`https://wa.me/584125550199?text=${text}`, '_blank', 'noopener,noreferrer');
+      showToast('Redirigiendo tu consulta a WhatsApp...');
+    }
 
     function getActiveCurrencyConfig() {
       const code = appState && appState.currencyCode && CURRENCY_CONFIGS[appState.currencyCode]
@@ -1409,54 +1908,65 @@
       return `${cfg.prefix}${formatted}${cfg.suffix}`;
     }
 
-    // Incluye tanto URLs como imágenes subidas/pegadas (data:image/...) en el enlace #v=...
     function encodeCatalogToHash(stateObj) {
       const categories = Array.isArray(stateObj.categories) ? stateObj.categories : [];
       const catIndexMap = new Map();
+      const hasEmbeddedImages =
+        String(stateObj.company?.heroImage || '').trim().startsWith('data:') ||
+        (stateObj.products || []).some(p => String(p.image || '').trim().startsWith('data:'));
+
       const compactCats = categories.map((cat, idx) => {
         catIndexMap.set(cat.id, idx);
-        const item = { n: cat.name };
-        if (cat.color && cat.color !== DEFAULT_DATA.brandColor) item.c = cat.color;
-        if (cat.textColor && cat.textColor !== '#ffffff') item.t = cat.textColor;
+        const item = [cat.name];
+        const hasColor = Boolean(cat.color && cat.color !== DEFAULT_DATA.brandColor);
+        const hasText = Boolean(cat.textColor && cat.textColor !== '#ffffff');
+        if (hasColor || hasText) item.push(hasColor ? cat.color : '');
+        if (hasText) item.push(cat.textColor);
         return item;
       });
 
       const compactProds = (stateObj.products || []).map(prod => {
-        const item = {
-          n: prod.name,
-          v: Math.round(Number(prod.priceCOP) || parseRawNumberFromFormattedPrice(prod.price) || 0)
-        };
-        const cIdx = catIndexMap.get(prod.categoryId);
-        if (typeof cIdx === 'number') item.k = cIdx;
-        if (prod.description && prod.description.trim()) item.d = prod.description.trim();
+        const val = Math.round(Number(prod.priceCOP) || parseRawNumberFromFormattedPrice(prod.price) || 0);
+        const cIdx = typeof catIndexMap.get(prod.categoryId) === 'number' ? catIndexMap.get(prod.categoryId) : 0;
         const img = (prod.image || '').trim();
-        if (img) item.m = img;
-        return item;
+        const desc = (prod.description || '').trim();
+        const includeImg = hasEmbeddedImages || !img.startsWith('http');
+        const arr = [prod.name, val, cIdx];
+        if (desc || (img && includeImg)) arr.push(desc);
+        if (img && includeImg) arr.push(img);
+        return arr;
       });
 
-      const company = {};
-      if (stateObj.company?.name) company.n = stateObj.company.name;
-      if (stateObj.company?.heroTitle && stateObj.company.heroTitle !== stateObj.company.name) {
-        company.ht = stateObj.company.heroTitle;
-      }
-      if (stateObj.company?.heroSubtitle) company.hs = stateObj.company.heroSubtitle;
-      const hImg = (stateObj.company?.heroImage || '').trim();
-      if (hImg) company.hi = hImg;
-      if (stateObj.company?.description) company.d = stateObj.company.description;
-      if (stateObj.company?.whatsapp) company.w = stateObj.company.whatsapp;
-      if (stateObj.company?.location) company.l = stateObj.company.location;
-      if (stateObj.company?.hours) company.h = stateObj.company.hours;
+      const company = [
+        stateObj.company?.name || 'Tienda',
+        stateObj.company?.whatsapp || '',
+        stateObj.company?.location || '',
+        stateObj.company?.hours || '',
+        stateObj.company?.description || ''
+      ];
 
-      const compact = { c: company, s: compactCats, p: compactProds };
-      if (stateObj.currencyCode && stateObj.currencyCode !== 'COP') compact.cu = stateObj.currencyCode;
-      if (stateObj.brandColor && stateObj.brandColor !== DEFAULT_DATA.brandColor) {
-        compact.b = stateObj.brandColor;
-        compact.bl = stateObj.brandColorLight || DEFAULT_DATA.brandColorLight;
-        compact.bd = stateObj.brandColorDark || DEFAULT_DATA.brandColorDark;
+      const hImg = (stateObj.company?.heroImage || '').trim();
+      const includeHeroImg = hasEmbeddedImages || !hImg.startsWith('http');
+      const heroMeta = [];
+      if (stateObj.company?.heroTitle && stateObj.company.heroTitle !== stateObj.company.name) {
+        heroMeta[0] = stateObj.company.heroTitle;
       }
-      if (stateObj.pageBgColor && stateObj.pageBgColor !== DEFAULT_DATA.pageBgColor) compact.pb = stateObj.pageBgColor;
-      if (stateObj.sectionBgColor && stateObj.sectionBgColor !== DEFAULT_DATA.sectionBgColor) compact.sb = stateObj.sectionBgColor;
-      if (stateObj.sectionTextColor && stateObj.sectionTextColor !== DEFAULT_DATA.sectionTextColor) compact.st = stateObj.sectionTextColor;
+      if (stateObj.company?.heroSubtitle) {
+        heroMeta[1] = stateObj.company.heroSubtitle;
+      }
+      if (hImg && includeHeroImg) {
+        heroMeta[2] = hImg;
+      }
+
+      const themeMeta = [];
+      const cur = stateObj.currencyCode && stateObj.currencyCode !== 'COP' ? stateObj.currencyCode : '';
+      const brand = stateObj.brandColor && stateObj.brandColor !== DEFAULT_DATA.brandColor ? stateObj.brandColor : '';
+      if (cur || brand) themeMeta.push(cur);
+      if (brand) themeMeta.push(brand);
+
+      const compact = [company, compactCats, compactProds];
+      if (heroMeta.length) compact.push(heroMeta);
+      if (themeMeta.length) compact.push(themeMeta);
 
       const json = JSON.stringify(compact);
       const bytes = new TextEncoder().encode(json);
@@ -1477,11 +1987,83 @@
         for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
         const json = new TextDecoder().decode(bytes);
         const d = JSON.parse(json);
-        if (!d || !d.c) return null;
+        if (!d) return null;
 
+        if (Array.isArray(d)) {
+          const [compArr = [], catsArr = [], prodsArr = [], heroArr = [], themeArr = []] = d;
+          const brandColor = themeArr[1] || DEFAULT_DATA.brandColor;
+          const currencyCode = CURRENCY_CONFIGS[themeArr[0]] ? themeArr[0] : 'COP';
+          const storeName = compArr[0] || 'Tienda Online';
+
+          const categories = Array.isArray(catsArr)
+            ? catsArr.map((cat, idx) => ({
+                id: 'sec-' + idx,
+                name: Array.isArray(cat) ? (cat[0] || 'Sección') : (cat.n || 'Sección'),
+                color: Array.isArray(cat) ? (cat[1] || brandColor) : (cat.c || brandColor),
+                textColor: Array.isArray(cat) ? (cat[2] || '#ffffff') : (cat.t || '#ffffff')
+              }))
+            : [];
+
+          const fallbackCatId = categories[0] ? categories[0].id : 'sec-0';
+          if (categories.length === 0) {
+            categories.push({ id: fallbackCatId, name: 'Productos', color: brandColor, textColor: '#ffffff' });
+          }
+
+          const products = Array.isArray(prodsArr)
+            ? prodsArr.map((item, idx) => {
+                if (Array.isArray(item)) {
+                  const amountCOP = Number(item[1]) || 0;
+                  const catId = typeof item[2] === 'number' && categories[item[2]] ? categories[item[2]].id : fallbackCatId;
+                  return {
+                    id: 'p-' + idx,
+                    categoryId: catId,
+                    name: item[0] || 'Producto',
+                    priceCOP: amountCOP,
+                    price: formatPriceForCurrency(amountCOP, currencyCode),
+                    description: item[3] || '',
+                    image: item[4] || ''
+                  };
+                }
+                const amountCOP = Number(item.v) || 0;
+                const catId = typeof item.k === 'number' && categories[item.k] ? categories[item.k].id : fallbackCatId;
+                return {
+                  id: item.i || ('p-' + idx),
+                  categoryId: catId,
+                  name: item.n || 'Producto',
+                  priceCOP: amountCOP,
+                  price: formatPriceForCurrency(amountCOP, currencyCode),
+                  description: item.d || '',
+                  image: item.m || ''
+                };
+              })
+            : [];
+
+          return {
+            brandColor,
+            brandColorLight: DEFAULT_DATA.brandColorLight,
+            brandColorDark: DEFAULT_DATA.brandColorDark,
+            pageBgColor: DEFAULT_DATA.pageBgColor,
+            sectionBgColor: DEFAULT_DATA.sectionBgColor,
+            sectionTextColor: DEFAULT_DATA.sectionTextColor,
+            currencyCode,
+            company: {
+              name: storeName,
+              heroTitle: heroArr[0] || storeName,
+              heroSubtitle: heroArr[1] || 'Explora nuestros productos disponibles y haz tu pedido directo por WhatsApp.',
+              heroImage: heroArr[2] || '',
+              description: compArr[4] || '',
+              whatsapp: compArr[1] || '',
+              location: compArr[2] || '',
+              hours: compArr[3] || ''
+            },
+            categories,
+            products
+          };
+        }
+
+        if (!d.c) return null;
         const brandColor = d.b || DEFAULT_DATA.brandColor;
         const currencyCode = CURRENCY_CONFIGS[d.cu] ? d.cu : 'COP';
-
         const categories = Array.isArray(d.s)
           ? d.s.map((cat, idx) => ({
               id: 'sec-' + idx,
@@ -1489,28 +2071,17 @@
               color: cat.c || brandColor,
               textColor: cat.t || '#ffffff'
             }))
-          : (Array.isArray(d.k)
-              ? d.k.map((cat, idx) => ({
-                  id: cat.i || ('sec-' + idx),
-                  name: cat.n || 'Sección',
-                  color: cat.c || brandColor,
-                  textColor: cat.t || '#ffffff'
-                }))
-              : []);
-
+          : [];
         const fallbackCatId = categories[0] ? categories[0].id : 'sec-0';
         if (categories.length === 0) {
           categories.push({ id: fallbackCatId, name: 'Productos', color: brandColor, textColor: '#ffffff' });
         }
-
         const products = Array.isArray(d.p)
           ? d.p.map((item, idx) => {
               const amountCOP = Number(item.v) || 0;
               let catId = fallbackCatId;
               if (typeof item.k === 'number' && categories[item.k]) {
                 catId = categories[item.k].id;
-              } else if (item.c) {
-                catId = item.c;
               }
               return {
                 id: item.i || ('p-' + idx),
@@ -1523,7 +2094,6 @@
               };
             })
           : [];
-
         const storeName = d.c.n || 'Tienda Online';
         return {
           brandColor,
@@ -1551,100 +2121,6 @@
       }
     }
 
-    function getShareableCatalogUrl() {
-      const encoded = encodeCatalogToHash(appState);
-      const baseUrl = window.location.href.split('#')[0];
-      return `${baseUrl}#v=${encoded}`;
-    }
-
-    function copyShareableCatalogLink() {
-      const shareUrl = getShareableCatalogUrl();
-      copyTextToClipboard(shareUrl, () => {
-        showToast('¡Link de cliente copiado! Incluye tus fotos y datos de empresa');
-      });
-    }
-
-    function copyWhatsAppPromoMessage() {
-      const shareUrl = getShareableCatalogUrl();
-      const store = appState.company.name || 'nuestra tienda';
-      const msg = `🛍️ *¡Conoce el catálogo digital de ${store}!*
-
-Explora nuestros productos disponibles, arma tu carrito y envíanos tu pedido directo por WhatsApp aquí 👇
-${shareUrl}`;
-      copyTextToClipboard(msg, () => {
-        showToast('Mensaje promocional copiado para WhatsApp');
-      });
-    }
-
-    function copyTextToClipboard(text, onSuccess) {
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(text).then(() => {
-          if (onSuccess) onSuccess();
-        }).catch(() => fallbackCopy(text, onSuccess));
-      } else {
-        fallbackCopy(text, onSuccess);
-      }
-    }
-
-    function fallbackCopy(text, onSuccess) {
-      const temp = document.createElement('textarea');
-      temp.value = text;
-      temp.setAttribute('readonly', '');
-      temp.style.position = 'fixed';
-      temp.style.opacity = '0';
-      document.body.appendChild(temp);
-      temp.select();
-      try {
-        document.execCommand('copy');
-        if (onSuccess) onSuccess();
-      } catch (e) {
-        showToast('No se pudo copiar automáticamente');
-      }
-      document.body.removeChild(temp);
-    }
-
-    function exportCatalogJSON() {
-      const dataStr = JSON.stringify(appState, null, 2);
-      const blob = new Blob([dataStr], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      const safeName = (appState.company.name || 'mi-catalogo').toLowerCase().replace(/[^a-z0-9]+/g, '-');
-      a.href = url;
-      a.download = `${safeName}-respaldo.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Archivo de respaldo descargado');
-    }
-
-    function importCatalogJSON(ev) {
-      const file = ev.target.files && ev.target.files[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = e => {
-        try {
-          const imported = JSON.parse(e.target.result);
-          if (!imported || !imported.company || !Array.isArray(imported.products)) {
-            showToast('El archivo seleccionado no es un catálogo válido');
-            return;
-          }
-          appState = {
-            ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
-            ...imported
-          };
-          saveState();
-          activeCategoryId = 'all';
-          closeDrawer();
-          renderAll();
-          showToast('Catálogo cargado correctamente');
-        } catch (err) {
-          showToast('Error al leer el archivo JSON');
-        }
-      };
-      reader.readAsText(file);
-    }
-
     function loadState() {
       isViewingSharedLink = hasSharedHashInUrl();
       if (isViewingSharedLink) {
@@ -1661,32 +2137,23 @@ ${shareUrl}`;
           }));
           return base;
         }
-        const parsed = JSON.parse(raw);
-        const merged = {
-          ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
-          ...parsed,
-          company: {
-            ...DEFAULT_DATA.company,
-            ...(parsed.company || {})
-          }
-        };
-        if (!CURRENCY_CONFIGS[merged.currencyCode]) merged.currencyCode = 'COP';
-        if (!Array.isArray(merged.categories)) merged.categories = [];
-        if (!Array.isArray(merged.products)) merged.products = [];
-        merged.products = merged.products.map(p => {
-          const baseCOP = typeof p.priceCOP === 'number' && !Number.isNaN(p.priceCOP)
-            ? p.priceCOP
-            : parseRawNumberFromFormattedPrice(p.price);
-          return {
-            ...p,
-            priceCOP: baseCOP,
-            price: formatPriceForCurrency(baseCOP, merged.currencyCode)
-          };
-        });
-        return merged;
+        return normalizeLoadedState(JSON.parse(raw));
       } catch (e) {
         return JSON.parse(JSON.stringify(DEFAULT_DATA));
       }
+    }
+
+    async function hydrateSharedCatalogFromCloud() {
+      const shortId = getShortIdFromHash();
+      if (!shortId) return;
+      try {
+        const remoteState = await loadCatalogFromSupabaseById(shortId);
+        if (remoteState) {
+          appState = remoteState;
+          activeCategoryId = 'all';
+          renderAll();
+        }
+      } catch (err) {}
     }
 
     function saveState() {
@@ -1696,27 +2163,17 @@ ${shareUrl}`;
       } catch (e) {}
     }
 
-    function loadSampleTemplate() {
-      if (isViewingSharedLink) return;
-      const base = JSON.parse(JSON.stringify(DEFAULT_DATA));
-      base.products = base.products.map(p => ({
-        ...p,
-        price: formatPriceForCurrency(p.priceCOP, base.currencyCode)
-      }));
-      appState = base;
-      saveState();
-      activeCategoryId = 'all';
-      renderAll();
-      showToast('Plantilla de ejemplo cargada');
-    }
-
     function loadSession() {
       if (isViewingSharedLink) return null;
       try {
         const raw = localStorage.getItem(AUTH_SESSION_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        return parsed && parsed.identifier ? parsed : null;
+        if (parsed && parsed.identifier) {
+          if (!parsed.plan || !PLAN_CONFIGS[parsed.plan]) parsed.plan = 'free';
+          return parsed;
+        }
+        return null;
       } catch (e) {
         return null;
       }
@@ -1732,6 +2189,16 @@ ${shareUrl}`;
       } catch (e) {}
     }
 
+    function getStoredUsers() {
+      try {
+        const raw = localStorage.getItem(AUTH_USERS_KEY);
+        const list = raw ? JSON.parse(raw) : [];
+        return Array.isArray(list) ? list : [];
+      } catch (e) {
+        return [];
+      }
+    }
+
     function requireAuth(callback) {
       if (isViewingSharedLink) return false;
       if (currentUser) {
@@ -1739,24 +2206,29 @@ ${shareUrl}`;
         return true;
       }
       pendingAuthAction = typeof callback === 'function' ? callback : null;
-      openAuthModal('register', false);
+      openAuthModal('register', false, 'acceso');
       return false;
     }
 
-    function openAuthModal(tab = 'register', isInitialEntry = false) {
+    function openAuthModal(tab = 'register', isInitialEntry = false, sectionId = 'acceso') {
       switchAuthTab(tab);
-      const demoFooter = document.getElementById('auth-demo-footer');
-      const closeBtn = document.getElementById('auth-close-btn');
-      if (demoFooter) demoFooter.classList.toggle('hidden', !isInitialEntry);
-      if (closeBtn) closeBtn.classList.toggle('hidden', isInitialEntry);
-      document.getElementById('auth-modal').classList.remove('hidden');
-      lucide.createIcons();
+      const badge = document.getElementById('selected-plan-badge');
+      if (badge) badge.textContent = PLAN_CONFIGS[selectedPlanForRegister]?.name || 'Plan Gratis';
+      const modal = document.getElementById('auth-modal');
+      if (modal) modal.classList.remove('hidden');
+      refreshIcons();
+      if (sectionId) {
+        setTimeout(() => scrollToAuthSection('sec-' + sectionId), 40);
+      }
     }
 
     function closeAuthModal() {
-      document.getElementById('auth-modal').classList.add('hidden');
-      document.getElementById('auth-error-msg').classList.add('hidden');
-      document.getElementById('reg-error-msg').classList.add('hidden');
+      const modal = document.getElementById('auth-modal');
+      if (modal) modal.classList.add('hidden');
+      const authErr = document.getElementById('auth-error-msg');
+      const regErr = document.getElementById('reg-error-msg');
+      if (authErr) authErr.classList.add('hidden');
+      if (regErr) regErr.classList.add('hidden');
     }
 
     function dismissAuthModalToDemo() {
@@ -1770,42 +2242,24 @@ ${shareUrl}`;
       const regForm = document.getElementById('register-form');
       const tabLogin = document.getElementById('tab-login-btn');
       const tabReg = document.getElementById('tab-register-btn');
-      const title = document.getElementById('auth-modal-title');
-      const sub = document.getElementById('auth-modal-subtitle');
-
-      document.getElementById('auth-error-msg').classList.add('hidden');
-      document.getElementById('reg-error-msg').classList.add('hidden');
+      if (!loginForm || !regForm || !tabLogin || !tabReg) return;
 
       if (tab === 'register') {
         loginForm.classList.add('hidden');
         regForm.classList.remove('hidden');
         tabReg.className = 'py-2.5 rounded-xl text-xs font-extrabold transition-all bg-white text-slate-900 shadow-xs';
         tabLogin.className = 'py-2.5 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800';
-        if (title) title.textContent = 'Crear Cuenta';
-        if (sub) sub.textContent = 'Crea tu catálogo digital o inicia sesión';
       } else {
         regForm.classList.add('hidden');
         loginForm.classList.remove('hidden');
         tabLogin.className = 'py-2.5 rounded-xl text-xs font-extrabold transition-all bg-white text-slate-900 shadow-xs';
         tabReg.className = 'py-2.5 rounded-xl text-xs font-bold transition-all text-slate-500 hover:text-slate-800';
-        if (title) title.textContent = 'Iniciar Sesión';
-        if (sub) sub.textContent = 'Continúa editando tu catálogo guardado';
-      }
-    }
-
-    function getStoredUsers() {
-      try {
-        const raw = localStorage.getItem(AUTH_USERS_KEY);
-        const list = raw ? JSON.parse(raw) : [];
-        return Array.isArray(list) ? list : [];
-      } catch (e) {
-        return [];
       }
     }
 
     function handleLogin(e) {
       e.preventDefault();
-      const identifier = document.getElementById('login-identifier').value.trim().toLowerCase();
+      const identifier = (document.getElementById('login-identifier').value || '').trim().toLowerCase();
       const password = document.getElementById('login-password').value;
       const errEl = document.getElementById('auth-error-msg');
 
@@ -1820,12 +2274,13 @@ ${shareUrl}`;
         return;
       }
 
-      currentUser = { name: matched.name, identifier: matched.identifier };
+      const plan = matched.plan && PLAN_CONFIGS[matched.plan] ? matched.plan : 'free';
+      currentUser = { name: matched.name, identifier: matched.identifier, plan };
       isEditMode = true;
       saveSession(currentUser);
       closeAuthModal();
       renderAll();
-      showToast(`Bienvenido de nuevo, ${currentUser.name}`);
+      showToast(`Bienvenido de nuevo, ${currentUser.name} (${PLAN_CONFIGS[plan].name})`);
 
       if (pendingAuthAction) {
         const fn = pendingAuthAction;
@@ -1836,11 +2291,11 @@ ${shareUrl}`;
 
     function handleRegister(e) {
       e.preventDefault();
-      const companyName = document.getElementById('reg-name').value.trim();
-      const whatsapp = document.getElementById('reg-whatsapp').value.trim();
-      const email = document.getElementById('reg-identifier').value.trim().toLowerCase();
+      const companyName = (document.getElementById('reg-name').value || '').trim();
+      const whatsapp = (document.getElementById('reg-whatsapp').value || '').trim();
+      const email = (document.getElementById('reg-identifier').value || '').trim().toLowerCase();
       const password = document.getElementById('reg-password').value;
-      const startClean = document.getElementById('reg-start-clean').checked;
+      const startClean = document.getElementById('reg-start-clean') ? document.getElementById('reg-start-clean').checked : true;
       const errEl = document.getElementById('reg-error-msg');
 
       if (companyName.length < 2) {
@@ -1861,8 +2316,9 @@ ${shareUrl}`;
         return;
       }
 
+      const desiredPlan = selectedPlanForRegister || 'free';
       const users = getStoredUsers().filter(u => (u.identifier || '').toLowerCase() !== email);
-      users.push({ name: companyName, identifier: email, password });
+      users.push({ name: companyName, identifier: email, password, plan: 'free' });
       try {
         localStorage.setItem(AUTH_USERS_KEY, JSON.stringify(users));
       } catch (err) {}
@@ -1886,12 +2342,17 @@ ${shareUrl}`;
       };
       saveState();
 
-      currentUser = { name: companyName, identifier: email };
+      currentUser = { name: companyName, identifier: email, plan: 'free' };
       isEditMode = true;
       saveSession(currentUser);
       closeAuthModal();
       renderAll();
-      showToast(`¡Listo! Ya puedes agregar productos a "${companyName}"`);
+
+      if (desiredPlan !== 'free') {
+        openPlanUpgradeModal(desiredPlan, `Cuenta creada en Plan Gratis. Completa el pago de ${PLAN_CONFIGS[desiredPlan].name} para activar sus funciones.`);
+      } else {
+        showToast(`¡Listo! Cuenta creada con Plan Gratis para "${companyName}"`);
+      }
 
       if (pendingAuthAction) {
         const fn = pendingAuthAction;
@@ -1908,7 +2369,7 @@ ${shareUrl}`;
       renderAll();
       showToast('Sesión cerrada');
       if (!isViewingSharedLink) {
-        openAuthModal('login', false);
+        openAuthModal('login', false, 'acceso');
       }
     }
 
@@ -1925,7 +2386,6 @@ ${shareUrl}`;
       const quickEditBtn = document.getElementById('quick-edit-toggle');
       const headerCreateCta = document.getElementById('header-create-cta');
       const heroVisitorActions = document.getElementById('hero-visitor-actions');
-      const onboardingSteps = document.getElementById('onboarding-steps');
       const emptyOwnerActions = document.getElementById('empty-state-owner-actions');
       const drawerTitle = document.getElementById('drawer-main-title');
       const drawerSub = document.getElementById('drawer-main-subtitle');
@@ -1935,10 +2395,6 @@ ${shareUrl}`;
         if (authBox) authBox.classList.remove('hidden');
         if (loggedOut) loggedOut.classList.toggle('hidden', Boolean(currentUser));
         if (loggedIn) loggedIn.classList.toggle('hidden', !currentUser);
-        if (currentUser) {
-          document.getElementById('drawer-admin-name').textContent = currentUser.name || 'Usuario';
-          document.getElementById('drawer-admin-email').textContent = currentUser.identifier || '';
-        }
         if (adminActions) adminActions.classList.add('hidden');
         if (shareSection) shareSection.classList.add('hidden');
         if (colorSection) colorSection.classList.add('hidden');
@@ -1946,7 +2402,6 @@ ${shareUrl}`;
         if (quickEditBtn) quickEditBtn.classList.add('hidden');
         if (headerCreateCta) headerCreateCta.classList.add('hidden');
         if (heroVisitorActions) heroVisitorActions.classList.add('hidden');
-        if (onboardingSteps) onboardingSteps.classList.add('hidden');
         if (emptyOwnerActions) emptyOwnerActions.classList.add('hidden');
         if (drawerTitle) drawerTitle.textContent = appState.company?.name || 'Catálogo';
         if (drawerSub) drawerSub.textContent = 'Secciones y moneda';
@@ -1959,28 +2414,48 @@ ${shareUrl}`;
       if (drawerSub) drawerSub.textContent = 'Crea, gestiona y comparte tu tienda';
 
       if (currentUser) {
-        loggedOut.classList.add('hidden');
-        loggedIn.classList.remove('hidden');
-        adminActions.classList.remove('hidden');
-        shareSection.classList.remove('hidden');
-        colorSection.classList.remove('hidden');
-        resetSection.classList.remove('hidden');
-        quickEditBtn.classList.remove('hidden');
+        const plan = getUserPlan();
+        if (loggedOut) loggedOut.classList.add('hidden');
+        if (loggedIn) loggedIn.classList.remove('hidden');
+        if (adminActions) adminActions.classList.remove('hidden');
+        if (shareSection) shareSection.classList.remove('hidden');
+        if (colorSection) colorSection.classList.remove('hidden');
+        if (resetSection) resetSection.classList.remove('hidden');
+        if (quickEditBtn) quickEditBtn.classList.remove('hidden');
         if (headerCreateCta) headerCreateCta.classList.add('hidden');
         if (heroVisitorActions) heroVisitorActions.classList.add('hidden');
         if (emptyOwnerActions) emptyOwnerActions.classList.remove('hidden');
         adminOnlyEls.forEach(el => el.classList.remove('hidden'));
 
-        document.getElementById('drawer-admin-name').textContent = currentUser.name || 'Administrador';
-        document.getElementById('drawer-admin-email').textContent = currentUser.identifier || '';
+        const badgeEl = document.getElementById('drawer-plan-badge');
+        const nameEl = document.getElementById('drawer-admin-name');
+        const emailEl = document.getElementById('drawer-admin-email');
+        const planCtaEl = document.getElementById('drawer-plan-cta-text');
+        const bannerTextEl = document.getElementById('edit-mode-banner-text');
+        const panelUsageEl = document.getElementById('panel-plan-usage-text');
+
+        if (badgeEl) badgeEl.textContent = `${plan.name} Activo`;
+        if (nameEl) nameEl.textContent = currentUser.name || 'Administrador';
+        if (emailEl) emailEl.textContent = currentUser.identifier || '';
+        if (planCtaEl) planCtaEl.textContent = plan.id === 'free' ? 'Mejorar a Pro / Empresas' : `Cambiar Plan (${plan.name})`;
+
+        const prodLimitLabel = Number.isFinite(plan.maxProducts)
+          ? `${appState.products.length}/${plan.maxProducts} productos`
+          : `${appState.products.length} productos (ilimitados)`;
+        const catLimitLabel = Number.isFinite(plan.maxCategories)
+          ? `${appState.categories.length}/${plan.maxCategories} secciones`
+          : `${appState.categories.length} secciones (ilimitadas)`;
+
+        if (bannerTextEl) bannerTextEl.textContent = `${plan.name} activo • ${prodLimitLabel} • ${catLimitLabel}`;
+        if (panelUsageEl) panelUsageEl.textContent = `${plan.name}: ${prodLimitLabel} y ${catLimitLabel}`;
       } else {
-        loggedOut.classList.remove('hidden');
-        loggedIn.classList.add('hidden');
-        adminActions.classList.add('hidden');
-        shareSection.classList.add('hidden');
-        colorSection.classList.add('hidden');
-        resetSection.classList.add('hidden');
-        quickEditBtn.classList.add('hidden');
+        if (loggedOut) loggedOut.classList.remove('hidden');
+        if (loggedIn) loggedIn.classList.add('hidden');
+        if (adminActions) adminActions.classList.add('hidden');
+        if (shareSection) shareSection.classList.add('hidden');
+        if (colorSection) colorSection.classList.add('hidden');
+        if (resetSection) resetSection.classList.add('hidden');
+        if (quickEditBtn) quickEditBtn.classList.add('hidden');
         if (headerCreateCta) headerCreateCta.classList.remove('hidden');
         if (heroVisitorActions) heroVisitorActions.classList.remove('hidden');
         if (emptyOwnerActions) emptyOwnerActions.classList.add('hidden');
@@ -2016,12 +2491,12 @@ ${shareUrl}`;
     }
 
     function changeCustomBrandColor(hex) {
-      if (!currentUser || isViewingSharedLink) return;
+      if (!currentUser || isViewingSharedLink || !checkPlanPermission('customColors')) return;
       changeBrandColor(hex, hexToRgba(hex, 0.12), hex);
     }
 
     function changePageColors(pageBg, sectionBg, sectionText) {
-      if (!currentUser || isViewingSharedLink) return;
+      if (!currentUser || isViewingSharedLink || !checkPlanPermission('customColors')) return;
       if (pageBg) appState.pageBgColor = pageBg;
       if (sectionBg) appState.sectionBgColor = sectionBg;
       if (sectionText) appState.sectionTextColor = sectionText;
@@ -2031,7 +2506,7 @@ ${shareUrl}`;
     }
 
     function resetThemeColors() {
-      if (!currentUser || isViewingSharedLink) return;
+      if (!currentUser || isViewingSharedLink || !checkPlanPermission('customColors')) return;
       appState.brandColor = DEFAULT_DATA.brandColor;
       appState.brandColorLight = DEFAULT_DATA.brandColorLight;
       appState.brandColorDark = DEFAULT_DATA.brandColorDark;
@@ -2046,7 +2521,7 @@ ${shareUrl}`;
     }
 
     function changeBrandColor(primary, light, dark) {
-      if (!currentUser || isViewingSharedLink) return;
+      if (!currentUser || isViewingSharedLink || !checkPlanPermission('customColors')) return;
       appState.brandColor = primary;
       appState.brandColorLight = light;
       appState.brandColorDark = dark;
@@ -2078,17 +2553,22 @@ ${shareUrl}`;
     function renderCompanyAndHero() {
       const c = appState.company || DEFAULT_DATA.company;
       const initial = (c.name || 'N').trim().charAt(0).toUpperCase() || 'N';
-      document.getElementById('header-logo-badge').textContent = initial;
-      document.getElementById('header-store-name').textContent = c.name || 'Mi Tienda';
-      document.getElementById('company-avatar').textContent = initial;
-      document.getElementById('company-name').textContent = c.name || 'Mi Tienda';
-      document.getElementById('company-description').textContent = c.description || '';
-      document.getElementById('company-whatsapp').textContent = c.whatsapp || '';
-      document.getElementById('company-location').textContent = c.location || '';
-      document.getElementById('company-hours').textContent = c.hours || '';
+      const setText = (id, value) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      };
 
-      document.getElementById('hero-display-title').textContent = c.heroTitle || c.name || 'Catálogo Digital';
-      document.getElementById('hero-display-subtitle').textContent = c.heroSubtitle || '';
+      setText('header-logo-badge', initial);
+      setText('header-store-name', c.name || 'Mi Tienda');
+      setText('company-avatar', initial);
+      setText('company-name', c.name || 'Mi Tienda');
+      setText('company-description', c.description || '');
+      setText('company-whatsapp', c.whatsapp || '');
+      setText('company-location', c.location || '');
+      setText('company-hours', c.hours || '');
+
+      setText('hero-display-title', c.heroTitle || c.name || 'Catálogo Digital');
+      setText('hero-display-subtitle', c.heroSubtitle || '');
 
       const pill = document.getElementById('hero-platform-pill');
       if (pill) {
@@ -2115,7 +2595,6 @@ ${shareUrl}`;
         }
       }
 
-      // En enlaces compartidos, muestra automáticamente la información de la empresa
       const companySection = document.getElementById('datos-empresa');
       const closeCompanyBtn = document.getElementById('close-company-section-btn');
       if (companySection && isViewingSharedLink) {
@@ -2461,7 +2940,7 @@ ${shareUrl}`;
         grid.appendChild(card);
       });
 
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function renderDrawerNav() {
@@ -2474,6 +2953,14 @@ ${shareUrl}`;
         { label: 'Todos los Productos', icon: 'grid', action: () => { activeCategoryId = 'all'; renderCategories(); renderProducts(); closeDrawer(); document.getElementById('catalogo-productos').scrollIntoView({ behavior: 'smooth' }); } },
         { label: 'Datos de la Empresa', icon: 'building-2', action: () => { closeDrawer(); toggleCompanySection(true); } }
       ];
+
+      if (currentUser && !isViewingSharedLink) {
+        items.push({
+          label: `Plan actual: ${getUserPlan().name} (Cambiar)`,
+          icon: 'crown',
+          action: () => { closeDrawer(); openPlanUpgradeModal(getUserPlan().id === 'free' ? 'pro' : getUserPlan().id); }
+        });
+      }
 
       appState.categories.forEach(cat => {
         items.push({
@@ -2549,9 +3036,10 @@ ${shareUrl}`;
     function openDrawer() {
       updateAuthUI();
       updateEditModeUI();
+      renderDrawerNav();
       document.getElementById('drawer-backdrop').classList.remove('hidden');
       document.getElementById('side-drawer').classList.remove('hidden');
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function closeDrawer() {
@@ -2576,7 +3064,7 @@ ${shareUrl}`;
       document.getElementById('input-company-location').value = c.location || '';
       document.getElementById('input-company-hours').value = c.hours || '';
       document.getElementById('company-modal').classList.remove('hidden');
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function closeCompanyModal() {
@@ -2586,9 +3074,14 @@ ${shareUrl}`;
     function saveCompanyData(e) {
       e.preventDefault();
       if (!currentUser || isViewingSharedLink) return;
+      const newHeroImage = document.getElementById('input-hero-image').value.trim();
+      const prevHeroImage = (appState.company?.heroImage || '').trim();
+      if (newHeroImage && newHeroImage !== prevHeroImage && !checkPlanPermission('heroImage')) {
+        return;
+      }
       appState.company = {
         ...appState.company,
-        heroImage: document.getElementById('input-hero-image').value.trim(),
+        heroImage: newHeroImage,
         name: document.getElementById('input-company-name').value.trim() || 'Mi Tienda',
         heroTitle: document.getElementById('input-hero-title').value.trim(),
         heroSubtitle: document.getElementById('input-hero-subtitle').value.trim(),
@@ -2603,10 +3096,140 @@ ${shareUrl}`;
       showToast('Datos de la empresa actualizados');
     }
 
+    function getShareableCatalogUrl() {
+      const encoded = encodeCatalogToHash(appState);
+      const baseUrl = window.location.href.split('#')[0];
+      return `${baseUrl}#v=${encoded}`;
+    }
+
+    async function copyShareableCatalogLink() {
+      const baseUrl = window.location.href.split('#')[0];
+      if (isSupabaseReady()) {
+        try {
+          showToast('Generando enlace corto...');
+          const shortId = await saveCatalogToSupabase(appState);
+          if (shortId) {
+            const shortUrl = `${baseUrl}#id=${shortId}`;
+            copyTextToClipboard(shortUrl, () => {
+              showToast(`¡Link corto copiado! (${shortUrl})`);
+            });
+            return;
+          }
+        } catch (err) {
+          showToast('No se pudo guardar en Supabase; copiando enlace directo...');
+        }
+      }
+      const shareUrl = getShareableCatalogUrl();
+      copyTextToClipboard(shareUrl, () => {
+        showToast(`¡Link copiado! (${shareUrl.length} caracteres)`);
+      });
+    }
+
+    function copyWhatsAppPromoMessage() {
+      if (!checkPlanPermission('whatsappPromo')) return;
+      const shareUrl = getShareableCatalogUrl();
+      const store = appState.company.name || 'nuestra tienda';
+      const msg = `🛍️ *¡Conoce el catálogo digital de ${store}!*\n\nExplora nuestros productos disponibles, arma tu carrito y envíanos tu pedido directo por WhatsApp aquí 👇\n${shareUrl}`;
+      copyTextToClipboard(msg, () => {
+        showToast('Mensaje promocional copiado para WhatsApp');
+      });
+    }
+
+    function copyTextToClipboard(text, onSuccess) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          if (onSuccess) onSuccess();
+        }).catch(() => fallbackCopy(text, onSuccess));
+      } else {
+        fallbackCopy(text, onSuccess);
+      }
+    }
+
+    function fallbackCopy(text, onSuccess) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.setAttribute('readonly', '');
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        if (onSuccess) onSuccess();
+      } catch (e) {
+        showToast('No se pudo copiar automáticamente');
+      }
+      document.body.removeChild(temp);
+    }
+
+    function exportCatalogJSON() {
+      if (!checkPlanPermission('backupJSON')) return;
+      const dataStr = JSON.stringify(appState, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = (appState.company.name || 'mi-catalogo').toLowerCase().replace(/[^a-z0-9]+/g, '-');
+      a.href = url;
+      a.download = `${safeName}-respaldo.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('Archivo de respaldo descargado');
+    }
+
+    function importCatalogJSON(ev) {
+      if (!checkPlanPermission('backupJSON')) {
+        ev.target.value = '';
+        return;
+      }
+      const file = ev.target.files && ev.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = e => {
+        try {
+          const imported = JSON.parse(e.target.result);
+          if (!imported || !imported.company || !Array.isArray(imported.products)) {
+            showToast('El archivo seleccionado no es un catálogo válido');
+            return;
+          }
+          appState = {
+            ...JSON.parse(JSON.stringify(DEFAULT_DATA)),
+            ...imported
+          };
+          saveState();
+          activeCategoryId = 'all';
+          closeDrawer();
+          renderAll();
+          showToast('Catálogo cargado correctamente');
+        } catch (err) {
+          showToast('Error al leer el archivo JSON');
+        }
+      };
+      reader.readAsText(file);
+    }
+
+    function loadSampleTemplate() {
+      if (isViewingSharedLink) return;
+      const base = JSON.parse(JSON.stringify(DEFAULT_DATA));
+      base.products = base.products.map(p => ({
+        ...p,
+        price: formatPriceForCurrency(p.priceCOP, base.currencyCode)
+      }));
+      appState = base;
+      saveState();
+      activeCategoryId = 'all';
+      renderAll();
+      showToast('Plantilla de ejemplo cargada');
+    }
+
     function openCategoryModal(categoryId = '') {
       if (isViewingSharedLink) return;
       if (!currentUser) {
         requireAuth(() => openCategoryModal(categoryId));
+        return;
+      }
+      if (!categoryId && !checkPlanPermission('addCategory')) {
         return;
       }
       const existing = categoryId ? appState.categories.find(c => c.id === categoryId) : null;
@@ -2616,7 +3239,7 @@ ${shareUrl}`;
       document.getElementById('input-category-color').value = (existing && existing.color) || appState.brandColor || '#e11d48';
       document.getElementById('input-category-text-color').value = (existing && existing.textColor) || '#ffffff';
       document.getElementById('category-modal').classList.remove('hidden');
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function closeCategoryModal() {
@@ -2627,6 +3250,7 @@ ${shareUrl}`;
       e.preventDefault();
       if (!currentUser || isViewingSharedLink) return;
       const id = document.getElementById('edit-category-id').value.trim();
+      if (!id && !checkPlanPermission('addCategory')) return;
       const name = document.getElementById('input-category-name').value.trim();
       const color = document.getElementById('input-category-color').value || '#e11d48';
       const textColor = document.getElementById('input-category-text-color').value || '#ffffff';
@@ -2730,6 +3354,9 @@ ${shareUrl}`;
         requireAuth(() => openProductModal(productId));
         return;
       }
+      if (!productId && !checkPlanPermission('addProduct')) {
+        return;
+      }
       const existing = productId ? appState.products.find(p => p.id === productId) : null;
       const cfg = getActiveCurrencyConfig();
 
@@ -2758,7 +3385,7 @@ ${shareUrl}`;
       populateProductCategorySelect(defaultCat);
 
       document.getElementById('product-modal').classList.remove('hidden');
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function closeProductModal() {
@@ -2783,6 +3410,8 @@ ${shareUrl}`;
       if (!currentUser || isViewingSharedLink) return;
 
       const id = document.getElementById('edit-product-id').value.trim();
+      if (!id && !checkPlanPermission('addProduct')) return;
+
       const name = document.getElementById('input-product-name').value.trim();
       const rawPriceInput = document.getElementById('input-product-price').value.trim();
       const categoryId = document.getElementById('input-product-category').value;
@@ -2863,7 +3492,7 @@ ${shareUrl}`;
       syncCurrencySelectorUI();
       updateAuthUI();
       updateEditModeUI();
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function loadCart() {
@@ -2926,7 +3555,7 @@ ${shareUrl}`;
       renderCart();
       document.getElementById('cart-backdrop').classList.remove('hidden');
       document.getElementById('cart-drawer').classList.remove('hidden');
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function closeCartDrawer() {
@@ -3014,16 +3643,12 @@ ${shareUrl}`;
 
       if (checkoutBtn) {
         const ph = (appState.company.whatsapp || '').replace(/\D/g, '');
-        const text = `Hola *${appState.company.name}*, me gustaría realizar el siguiente pedido:
-
-${waLines.join('\\n')}
-
-*Total estimado:* ${formattedTotal}`;
+        const text = `Hola *${appState.company.name}*, me gustaría realizar el siguiente pedido:\n\n${waLines.join('\n')}\n\n*Total estimado:* ${formattedTotal}`;
         const encoded = encodeURIComponent(text);
         checkoutBtn.href = ph ? `https://wa.me/${ph}?text=${encoded}` : `https://wa.me/?text=${encoded}`;
       }
 
-      lucide.createIcons();
+      refreshIcons();
     }
 
     let confirmCallback = null;
@@ -3100,7 +3725,7 @@ ${waLines.join('\\n')}
       clearTimeout(toastTimeout);
       toastTimeout = setTimeout(() => {
         toast.classList.add('hidden');
-      }, 2800);
+      }, 3000);
     }
 
     function escapeHtml(s) {
@@ -3147,7 +3772,7 @@ ${waLines.join('\\n')}
 
       document.getElementById('product-detail-view').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
-      lucide.createIcons();
+      refreshIcons();
     }
 
     function closeProductDetail() {
@@ -3252,13 +3877,15 @@ ${waLines.join('\\n')}
       appState = loadState();
       activeCategoryId = 'all';
       renderAll();
+      hydrateSharedCatalogFromCloud();
     });
 
     document.addEventListener('DOMContentLoaded', () => {
       renderAll();
       initDraggableCartBall();
+      hydrateSharedCatalogFromCloud();
       if (!currentUser && !isViewingSharedLink) {
-        openAuthModal('register', true);
+        openAuthModal('register', true, 'acceso');
       }
     });
 
@@ -3267,6 +3894,7 @@ ${waLines.join('\\n')}
 
     document.addEventListener('keydown', e => {
       if (e.key === 'Escape') {
+        closePlanUpgradeModal();
         closeProductDetail();
         closeCartDrawer();
         closeDrawer();
