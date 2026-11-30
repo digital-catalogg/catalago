@@ -1504,7 +1504,7 @@
     // Configuración de Supabase para enlaces cortos (#id=CODIGO)
     // Coloca aquí la URL de tu proyecto de Supabase (ej. 'https://abcdefghijk.supabase.co')
     const SUPABASE_CONFIG = {
-      url: '',
+      url: 'https://supabase.co',
       publishableKey: 'sb_publishable_BxG18vf1I8h7DYH_WBaDYA_u0xlVeh5',
       table: 'catalogos'
     };
@@ -1651,9 +1651,11 @@
     let selectedUpgradePlanId = 'pro';
 
     function isSupabaseReady() {
+      const cleanUrl = (SUPABASE_CONFIG.url || '').trim();
       return Boolean(
-        SUPABASE_CONFIG.url &&
-        SUPABASE_CONFIG.url.trim().startsWith('https://') &&
+        cleanUrl &&
+        cleanUrl.startsWith('https://') &&
+        cleanUrl !== 'https://supabase.co' &&
         SUPABASE_CONFIG.publishableKey
       );
     }
